@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#C80D0B" />
+  <title>DAR EL HATAB – دار الحطب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #C80D0B;
+      --red-dark: #8F1D1D;
+      --flame: #FF8C1A;
+      --cream: #FFFBF0;
+      --cream-2: #F6EDDA;
+      --ink: #2B1610;
+      --muted: #6E4C3B;
+      --border: #E2CFA8;
+      --whatsapp: #16A34A;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(43, 22, 16, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cairo', 'Poppins', Tahoma, sans-serif;
+      line-height: 1.6;
+    }
+    [dir="ltr"] body, body[data-lang="fr"], body[data-lang="en"], body[data-lang="tr"] {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(43, 22, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--red);
+      color: #fff;
+    }
+    .topbar-inner {
+      max-width: 1160px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--flame); background: var(--cream-2);
+    }
+    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: #FFD29D; display: block; }
+
+    .lang-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .lang-btn {
+      border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #fff;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+    .lang-btn.active { background: var(--flame); color: var(--ink); border-color: var(--flame); }
+
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      position: relative; border: 0; border-radius: 12px; padding: 9px 14px;
+      font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cart-btn { background: var(--flame); color: var(--ink); }
+    .admin-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .badge {
+      background: var(--red); color: #fff; border-radius: 999px;
+      padding: 1px 7px; font-size: 11px; font-weight: 800;
+    }
+
+    /* Hero Slideshow */
+    .hero {
+      position: relative; min-height: 490px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; color: #fff; text-align: center; padding: 48px 18px;
+    }
+    .slides { position: absolute; inset: 0; z-index: 0; }
+    .slide {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      opacity: 0; transform: scale(1.06); transition: opacity 1.1s ease, transform 6s ease;
+    }
+    .slide.active { opacity: 1; transform: scale(1); }
+    .hero-overlay {
+      position: relative; z-index: 2; max-width: 780px; width: 100%;
+      background: rgba(34, 13, 8, 0.72); backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 210, 157, 0.28); border-radius: 26px; padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .hero-logo {
+      width: 126px; height: 126px; border-radius: 50%; object-fit: cover;
+      border: 4px solid var(--flame); background: var(--cream-2); box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    }
+    .pill-tag {
+      display: inline-block; margin-top: 12px; background: rgba(200,13,11,0.88);
+      border: 1px solid var(--flame); color: #FFE8C8; padding: 5px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+    }
+    .hero h1 { margin: 12px 0 6px; font-size: clamp(28px, 5vw, 44px); font-weight: 800; color: #fff; }
+    .hero p.tag { margin: 0 0 20px; font-size: clamp(16px, 2.5vw, 20px); color: #FFD8A8; font-weight: 600; }
+
+    .hero-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 16px; border-radius: 13px; border: 0; font-weight: 700; font-size: 14px;
+      cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-flame { background: var(--flame); color: var(--ink); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    .slide-controls {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 3;
+      display: flex; gap: 8px;
+    }
+    .dot {
+      width: 11px; height: 11px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(255,255,255,0.45);
+    }
+    .dot.active { background: var(--flame); width: 26px; border-radius: 999px; }
+
+    /* Container & Sections */
+    .container { max-width: 1160px; margin: 0 auto; padding: 30px 16px; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .section-title { margin: 0; font-size: 26px; color: var(--red-dark); font-weight: 800; }
+
+    /* Info Strip */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .info-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .info-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--red); }
+
+    /* Menu Controls */
+    .menu-toolbar {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 14px;
+    }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .cat-tab {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .cat-tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .category-block { margin-bottom: 28px; }
+    .category-title {
+      margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border);
+      color: var(--red-dark); font-size: 20px; font-weight: 800;
+    }
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .dish-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 18px rgba(43,22,16,0.06);
+    }
+    .dish-card.unavailable { opacity: 0.55; }
+    .dish-name { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+    .dish-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .price { font-weight: 800; color: var(--red); font-size: 15px; }
+    .add-btn {
+      background: var(--red); color: #fff; border: 0; border-radius: 10px;
+      padding: 8px 13px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .add-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+
+    /* Drawer (Cart) */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 90;
+      display: none; align-items: stretch; justify-content: flex-end;
+    }
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: min(440px, 100%); background: var(--cream); height: 100%;
+      display: flex; flex-direction: column; box-shadow: -10px 0 35px rgba(0,0,0,0.25);
+    }
+    .drawer-head {
+      background: var(--red-dark); color: #fff; padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .cart-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--cream-2); font-weight: 800; cursor: pointer;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: #fff; font-family: inherit; font-size: 14px;
+    }
+    .summary-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin: 12px 0;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin: 4px 0; font-size: 14px; }
+    .summary-row.total { font-weight: 800; font-size: 17px; color: var(--red-dark); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
+    .privacy-note { font-size: 12px; color: var(--muted); background: var(--cream-2); padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+
+    /* Modal (Admin) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(860px, 100%); max-height: 90vh; overflow-y: auto;
+      background: var(--cream); border-radius: 20px; border: 2px solid var(--border); box-shadow: var(--shadow);
+    }
+    .modal-head {
+      background: var(--ink); color: #fff; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-body { padding: 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--red); }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: start; font-size: 13px; }
+    th { background: var(--cream-2); color: var(--red-dark); }
+
+    /* Footer */
+    footer {
+      background: var(--ink); color: #FFE8C8; padding: 32px 16px; margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: center;
+    }
+    .qr-box { text-align: center; background: #fff; color: var(--ink); padding: 14px; border-radius: 16px; max-width: 230px; margin: 0 auto; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: var(--ink); color: #fff; border: 1px solid var(--flame);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body data-lang="ar">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img class="brand-logo" src="Krem Zeminli Dar El Hatab Logosu_2.png" alt="DAR EL HATAB Logo" onerror="this.style.display='none'">
+        <div>
+          <span class="brand-name">DAR EL HATAB</span>
+          <span class="brand-sub" id="topSub">دار الحطب • سيدي موسى</span>
+        </div>
+      </a>
+
+      <div class="lang-pills" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="ar" onclick="setLang('ar')">العربية</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn cart-btn" onclick="openCart()">
+          <span id="cartLabel">السلة</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn admin-btn" onclick="openAdmin()">🔒 <span id="adminLabel">الإدارة</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero with Pizza Slideshow -->
+  <section class="hero">
+    <div class="slides" id="slides">
+      <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1600&q=80')"></div>
+    </div>
+
+    <div class="hero-overlay">
+      <img class="hero-logo" src="Krem Zeminli Dar El Hatab Logosu_2.png" alt="DAR EL HATAB Logo" onerror="this.style.display='none'">
+      <div><span class="pill-tag" id="heroPill">🔥 فرن الحطب الأصيل • سيدي موسى، الجزائر</span></div>
+      <h1>DAR EL HATAB – دار الحطب</h1>
+      <p class="tag" id="tagline">بيتزا على نار الحطب… مذاق يصنع الفرق!</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-flame" href="#menuSection" id="browseMenuBtn">تصفح قائمة الطعام</a>
+        <a class="btn btn-wa" href="https://wa.me/213559749390" target="_blank" rel="noopener">WhatsApp 0559 74 93 90</a>
+        <a class="btn btn-wa" href="https://wa.me/213794243656" target="_blank" rel="noopener">WhatsApp 0794 24 36 56</a>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="tel:0559749390">📞 0559 74 93 90</a>
+        <a class="btn btn-red" href="tel:0792630603">📞 0792 63 06 03</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=J35P%2BFGV%2C%20Sidi%20Moussa%2C%20Algeria" target="_blank" rel="noopener" id="mapBtn">📍 موقعنا على الخريطة</a>
+        <button class="btn btn-ghost" onclick="saveContact()" id="saveBtn">💾 حفظ جهة الاتصال</button>
+        <button class="btn btn-ghost" onclick="shareCard()" id="shareBtn">🔗 مشاركة البطاقة</button>
+      </div>
+    </div>
+
+    <div class="slide-controls" id="slideDots"></div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Info Cards -->
+    <section class="info-grid">
+      <div class="info-card">
+        <h3 id="servicesTitle">خدماتنا</h3>
+        <div id="servicesText">• تناول الطعام في المطعم<br>• طلب خارجي<br>• توصيل إلى المنزل – 100 دج</div>
+      </div>
+      <div class="info-card">
+        <h3 id="hoursTitle">أوقات العمل</h3>
+        <div id="hoursText"><strong>كل أيام الأسبوع</strong><br>11:00 – 23:00</div>
+      </div>
+      <div class="info-card">
+        <h3 id="contactTitle">تواصل معنا</h3>
+        <div>
+          WhatsApp: <a href="https://wa.me/213559749390" target="_blank">0559749390</a> / <a href="https://wa.me/213794243656" target="_blank">0794243656</a><br>
+          <a href="https://www.instagram.com/dar_el_hatab_/" target="_blank">Instagram</a> • <a href="https://www.facebook.com/profile.php?id=61597833579396" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menuSection">
+      <div class="section-head">
+        <h2 class="section-title" id="menuTitle">قائمة الطعام</h2>
+        <input class="search-input" type="search" id="searchInput" oninput="renderMenu()" placeholder="ابحث عن بيتزا، تاكوس، برغر..." />
+      </div>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div id="menuContainer"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <img class="brand-logo" src="Krem Zeminli Dar El Hatab Logosu_2.png" alt="Logo" onerror="this.style.display='none'">
+          <strong>DAR EL HATAB – دار الحطب</strong>
+        </div>
+        <div id="footerAddr">J35P+FGV, Sidi Moussa, Algeria</div>
+        <div>WhatsApp: 0559749390 • 0794243656</div>
+        <div>Tel: 0559749390 • 0792630603</div>
+      </div>
+      <div class="qr-box">
+        <div style="font-weight:800;color:var(--red-dark);margin-bottom:6px" id="qrTitle">امسح الرمز لفتح البطاقة</div>
+        <img id="qrImage" alt="QR Code" width="165" height="165" style="border-radius:10px" />
+        <div style="font-size:11px;color:var(--muted);margin-top:6px" id="qrCaption">مرتبط برابط الصفحة الحالية</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop" id="cartBackdrop" onclick="if(event.target===this)closeCart()">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <strong id="cartDrawerTitle">سلة الطلبات</strong>
+        <button class="btn btn-ghost" onclick="closeCart()">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cartItems"></div>
+
+        <div class="field">
+          <label id="orderTypeLabel">نوع الطلب</label>
+          <select id="orderType" onchange="updateCartTotals()">
+            <option value="delivery" id="optDelivery">توصيل إلى المنزل (+100 دج)</option>
+            <option value="takeaway" id="optTakeaway">طلب خارجي (0 دج)</option>
+            <option value="dinein" id="optDinein">تناول في المطعم (0 دج)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="waNumberLabel">إرسال الطلب عبر WhatsApp إلى</label>
+          <select id="waTarget">
+            <option value="213559749390">WhatsApp 1: 0559 74 93 90</option>
+            <option value="213794243656">WhatsApp 2: 0794 24 36 56</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="nameLabel">الاسم الكامل</label>
+          <input type="text" id="custName" placeholder="مثال: أمين" />
+        </div>
+        <div class="field">
+          <label id="phoneLabel">رقم الهاتف</label>
+          <input type="tel" id="custPhone" placeholder="05 / 06 / 07..." />
+        </div>
+        <div class="field" id="addressField">
+          <label id="addrLabel">العنوان / الحي (سيدي موسى)</label>
+          <input type="text" id="custAddr" placeholder="الحي، الشارع، رقم العمارة..." />
+        </div>
+        <div class="field">
+          <label id="notesLabel">ملاحظات إضافية</label>
+          <textarea id="custNotes" rows="2" placeholder="بدون حار، إضافات..."></textarea>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span id="subLabel">المجموع الفرعي</span><strong id="subTotal">0 دج</strong></div>
+          <div class="summary-row"><span id="delLabel">التوصيل</span><strong id="delFee">100 دج</strong></div>
+          <div class="summary-row total"><span id="grandLabel">المجموع الكلي</span><strong id="grandTotal">100 دج</strong></div>
+        </div>
+
+        <div class="privacy-note" id="privacyNote">
+          تنبيه الخصوصية: يتم إرسال تفاصيل الطلب مباشرة إلى واتساب المطعم وحفظ نسخة محلية في متصفحك فقط.
+        </div>
+
+        <button class="btn btn-wa" style="width:100%" onclick="submitWhatsAppOrder()" id="sendWaBtn">
+          📲 إرسال الطلب عبر WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminBackdrop" onclick="if(event.target===this)closeAdmin()">
+    <div class="modal">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img class="brand-logo" src="Krem Zeminli Dar El Hatab Logosu_2.png" alt="Logo" onerror="this.style.display='none'">
+          <strong id="adminModalTitle">لوحة التحكم – DAR EL HATAB</strong>
+        </div>
+        <button class="btn btn-ghost" onclick="closeAdmin()">✕</button>
+      </div>
+      <div class="modal-body" id="adminContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const I18N = {
+      ar: {
+        dir: 'rtl', topSub: 'دار الحطب • سيدي موسى', cart: 'السلة', admin: 'الإدارة',
+        heroPill: '🔥 فرن الحطب الأصيل • سيدي موسى، الجزائر',
+        tag: 'بيتزا على نار الحطب… مذاق يصنع الفرق!',
+        browse: 'تصفح قائمة الطعام', map: '📍 موقعنا على الخريطة', save: '💾 حفظ جهة الاتصال', share: '🔗 مشاركة البطاقة',
+        services: 'خدماتنا', servicesText: '• تناول الطعام في المطعم<br>• طلب خارجي<br>• توصيل إلى المنزل – 100 دج',
+        hours: 'أوقات العمل', hoursText: '<strong>كل أيام الأسبوع</strong><br>11:00 – 23:00',
+        contact: 'تواصل معنا', menuTitle: 'قائمة الطعام', search: 'ابحث عن بيتزا، تاكوس، برغر...',
+        allCat: 'الكل', add: '+ أضف', unavailable: 'غير متوفر',
+        qrTitle: 'امسح الرمز لفتح البطاقة', qrCaption: 'مرتبط برابط الصفحة الحالية',
+        cartTitle: 'سلة الطلبات', orderType: 'نوع الطلب',
+        delivery: 'توصيل إلى المنزل (+100 دج)', takeaway: 'طلب خارجي (0 دج)', dinein: 'تناول في المطعم (0 دج)',
+        waTarget: 'إرسال الطلب عبر WhatsApp إلى', name: 'الاسم الكامل', phone: 'رقم الهاتف',
+        addr: 'العنوان / الحي (سيدي موسى)', notes: 'ملاحظات إضافية',
+        sub: 'المجموع الفرعي', del: 'التوصيل', grand: 'المجموع الكلي',
+        privacy: 'تنبيه الخصوصية: يتم إرسال تفاصيل الطلب مباشرة إلى واتساب المطعم وحفظ نسخة محلية في متصفحك فقط.',
+        sendWa: '📲 إرسال الطلب عبر WhatsApp', emptyCart: 'السلة فارغة حالياً.',
+        copied: 'تم نسخ الرابط!', added: 'تمت الإضافة إلى السلة'
+      },
+      fr: {
+        dir: 'ltr', topSub: 'Dar El Hatab • Sidi Moussa', cart: 'Panier', admin: 'Admin',
+        heroPill: '🔥 Four à bois authentique • Sidi Moussa, Algérie',
+        tag: 'Pizza au feu de bois… un goût qui fait la différence !',
+        browse: 'Voir le menu', map: '📍 Carte Google', save: '💾 Contact', share: '🔗 Partager',
+        services: 'Nos services', servicesText: '• Sur place<br>• À emporter<br>• Livraison à domicile – 100 DA',
+        hours: 'Horaires', hoursText: '<strong>Tous les jours</strong><br>11:00 – 23:00',
+        contact: 'Contact', menuTitle: 'Notre Menu', search: 'Rechercher pizza, tacos, burger...',
+        allCat: 'Tout', add: '+ Ajouter', unavailable: 'Indisponible',
+        qrTitle: 'Scanner pour ouvrir', qrCaption: 'Lien de la page actuelle',
+        cartTitle: 'Votre Panier', orderType: 'Type de commande',
+        delivery: 'Livraison (+100 DA)', takeaway: 'À emporter (0 DA)', dinein: 'Sur place (0 DA)',
+        waTarget: 'Envoyer la commande WhatsApp vers', name: 'Nom complet', phone: 'Téléphone',
+        addr: 'Adresse / Quartier', notes: 'Notes supplémentaires',
+        sub: 'Sous-total', del: 'Livraison', grand: 'Total',
+        privacy: 'Confidentialité : la commande est envoyée sur WhatsApp et enregistrée localement.',
+        sendWa: '📲 Commander sur WhatsApp', emptyCart: 'Votre panier est vide.',
+        copied: 'Lien copié !', added: 'Ajouté au panier'
+      },
+      en: {
+        dir: 'ltr', topSub: 'Dar El Hatab • Sidi Moussa', cart: 'Cart', admin: 'Admin',
+        heroPill: '🔥 Authentic Wood-Fired Oven • Sidi Moussa, Algeria',
+        tag: 'Wood-fired pizza… a taste that makes the difference!',
+        browse: 'Browse Menu', map: '📍 Google Maps', save: '💾 Save Contact', share: '🔗 Share',
+        services: 'Our Services', servicesText: '• Dine in<br>• Takeaway<br>• Home delivery – 100 DZD',
+        hours: 'Opening Hours', hoursText: '<strong>Every day</strong><br>11:00 – 23:00',
+        contact: 'Contact Us', menuTitle: 'Our Menu', search: 'Search pizza, tacos, burger...',
+        allCat: 'All', add: '+ Add', unavailable: 'Unavailable',
+        qrTitle: 'Scan to Open', qrCaption: 'Current page URL',
+        cartTitle: 'Your Cart', orderType: 'Order Type',
+        delivery: 'Home Delivery (+100 DZD)', takeaway: 'Takeaway (0 DZD)', dinein: 'Dine In (0 DZD)',
+        waTarget: 'Send WhatsApp order to', name: 'Full Name', phone: 'Phone Number',
+        addr: 'Address / Neighborhood', notes: 'Extra Notes',
+        sub: 'Subtotal', del: 'Delivery', grand: 'Total',
+        privacy: 'Privacy: orders are sent to WhatsApp and stored locally in your browser.',
+        sendWa: '📲 Order via WhatsApp', emptyCart: 'Your cart is empty.',
+        copied: 'Link copied!', added: 'Added to cart'
+      },
+      tr: {
+        dir: 'ltr', topSub: 'Dar El Hatab • Sidi Moussa', cart: 'Sepet', admin: 'Yönetim',
+        heroPill: '🔥 Gerçek Odun Fırını • Sidi Moussa, Cezayir',
+        tag: 'Odun ateşinde pizza… fark yaratan lezzet!',
+        browse: 'Menüyü İncele', map: '📍 Harita', save: '💾 Kişiyi Kaydet', share: '🔗 Paylaş',
+        services: 'Hizmetlerimiz', servicesText: '• Restoranda yemek<br>• Gel-al<br>• Eve teslimat – 100 DZD',
+        hours: 'Çalışma Saatleri', hoursText: '<strong>Her gün</strong><br>11:00 – 23:00',
+        contact: 'İletişim', menuTitle: 'Menümüz', search: 'Pizza, tacos, burger ara...',
+        allCat: 'Tümü', add: '+ Ekle', unavailable: 'Tükendi',
+        qrTitle: 'Açmak için tara', qrCaption: 'Mevcut sayfa bağlantısı',
+        cartTitle: 'Sepetiniz', orderType: 'Sipariş Türü',
+        delivery: 'Eve Teslimat (+100 DZD)', takeaway: 'Gel-Al (0 DZD)', dinein: 'Restoranda (0 DZD)',
+        waTarget: 'WhatsApp siparişi gönderilecek numara', name: 'Ad Soyad', phone: 'Telefon',
+        addr: 'Adres / Mahalle', notes: 'Ek Notlar',
+        sub: 'Ara Toplam', del: 'Teslimat', grand: 'Genel Toplam',
+        privacy: 'Gizlilik: sipariş WhatsApp’a gönderilir ve tarayıcıda yerel olarak saklanır.',
+        sendWa: '📲 WhatsApp ile Sipariş Ver', emptyCart: 'Sepetiniz boş.',
+        copied: 'Bağlantı kopyalandı!', added: 'Sepete eklendi'
+      }
+    };
+
+    const DEFAULT_MENU = [
+      { cat: 'Nos semi pizza', items: [
+        ['Margherita', 350], ['Napolitaine', 400], ['Poulet', 500], ['Viande', 550],
+        ['Peperoni', 550], ['Thon', 500], ['Orientale', 550], ['Regina', 500],
+        ['Fermmiere', 550], ['Azzura', 550], ['Pizza Dar El Hatab (Spéciale)', 650], ['Végétarienne', 450]
+      ]},
+      { cat: 'Pizza bas creme', items: [
+        ['Pizza 04 fromages', 900], ['Pizza la crema', 950], ['Pizza saumon', 1200]
+      ]},
+      { cat: 'Nos mega pizza', items: [
+        ['Napolitaine', 1100], ['Poulet', 1300], ['Viande', 1400], ['Peperoni', 1400],
+        ['Thon', 1300], ['Orientale', 1400], ['Regina', 1300], ['Fermmiere', 1400],
+        ['Azzura', 1400], ['Pizza Dar El Hatab (Spéciale)', 1600], ['Végétarienne', 1200],
+        ['Pizza 04 fromages', 1450], ['Pizza la crema', 1500], ['Pizza saumon', 1800]
+      ]},
+      { cat: 'Nos pizza', items: [
+        ['Margherita', 550], ['Napolitaine', 650], ['Poulet', 800], ['Viande', 850],
+        ['Peperoni', 850], ['Thon', 800], ['Orientale', 850], ['Regina', 800],
+        ['Fermmiere', 850], ['Azzura', 850], ['Pizza Dar El Hatab (Spéciale)', 1000],
+        ['Végétarienne', 700], ['Pizza 04 fromages', 900], ['Pizza la crema', 950], ['Pizza saumon', 1200]
+      ]},
+      { cat: 'Panuozzo', items: [
+        ['Poulet', 500], ['Viande', 550], ['3 fromages', 500], ['Thon', 500], ['Dar El Hatab', 650]
+      ]},
+      { cat: 'Tacos gratinés', items: [
+        ['Tacos poulet gratiné', 650], ['Taco viande gratiné', 700], ['Tacos mixte gratiné', 750]
+      ]},
+      { cat: 'Salades', items: [
+        ['Salade de poulet', 550], ['Salade de thon', 500], ['Salade de chou', 300]
+      ]},
+      { cat: 'Poutine', items: [
+        ['Poutine poulet', 650], ['Poutine viande', 700]
+      ]},
+      { cat: 'Burgers', items: [
+        ['Burger classique', 400], ['Chicken Burger', 450], ['Egg Burger', 450], ['Classique Double', 650]
+      ]}
+    ];
+
+    let lang = 'ar';
+    let activeCat = 'ALL';
+    let menu = JSON.parse(localStorage.getItem('deh_menu_v1') || 'null') ||
+      DEFAULT_MENU.flatMap((g, gi) => g.items.map(([name, price], ii) => ({
+        id: `${gi}-${ii}`, cat: g.cat, name, price, available: true
+      })));
+    let cart = JSON.parse(localStorage.getItem('deh_cart_v1') || '[]');
+    let orders = JSON.parse(localStorage.getItem('deh_orders_v1') || '[]');
+    let adminAuth = false;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function setLang(l) {
+      lang = l;
+      const t = I18N[l];
+      document.documentElement.lang = l;
+      document.documentElement.dir = t.dir;
+      document.body.dataset.lang = l;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+
+      const map = {
+        topSub: t.topSub, cartLabel: t.cart, adminLabel: t.admin, heroPill: t.heroPill,
+        tagline: t.tag, browseMenuBtn: t.browse, mapBtn: t.map, saveBtn: t.save, shareBtn: t.share,
+        servicesTitle: t.services, hoursTitle: t.hours, contactTitle: t.contact, menuTitle: t.menuTitle,
+        qrTitle: t.qrTitle, qrCaption: t.qrCaption, cartDrawerTitle: t.cartTitle, orderTypeLabel: t.orderType,
+        waNumberLabel: t.waTarget, nameLabel: t.name, phoneLabel: t.phone, addrLabel: t.addr,
+        notesLabel: t.notes, subLabel: t.sub, delLabel: t.del, grandLabel: t.grand,
+        privacyNote: t.privacy, sendWaBtn: t.sendWa
+      };
+      for (const [id, val] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+      document.getElementById('servicesText').innerHTML = t.servicesText;
+      document.getElementById('hoursText').innerHTML = t.hoursText;
+      document.getElementById('searchInput').placeholder = t.search;
+      document.getElementById('optDelivery').textContent = t.delivery;
+      document.getElementById('optTakeaway').textContent = t.takeaway;
+      document.getElementById('optDinein').textContent = t.dinein;
+      renderTabs();
+      renderMenu();
+      renderCart();
+    }
+
+    // Slideshow
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsWrap = document.getElementById('slideDots');
+    let slideIdx = 0;
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => showSlide(i);
+      dotsWrap.appendChild(d);
+    });
+    function showSlide(i) {
+      slideIdx = i % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === slideIdx));
+      [...dotsWrap.children].forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+    }
+    setInterval(() => showSlide(slideIdx + 1), 4500);
+
+    // Menu
+    function renderTabs() {
+      const cats = [...new Set(menu.map(m => m.cat))];
+      const t = I18N[lang];
+      document.getElementById('catTabs').innerHTML =
+        `<button class="cat-tab ${activeCat==='ALL'?'active':''}" onclick="selectCat('ALL')">${t.allCat}</button>` +
+        cats.map(c => `<button class="cat-tab ${activeCat===c?'active':''}" onclick="selectCat('${c.replace(/'/g,"\'")}')">${c}</button>`).join('');
+    }
+    function selectCat(c) { activeCat = c; renderTabs(); renderMenu(); }
+
+    function renderMenu() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const t = I18N[lang];
+      const cats = [...new Set(menu.map(m => m.cat))].filter(c => activeCat === 'ALL' || activeCat === c);
+      let html = '';
+      for (const cat of cats) {
+        const list = menu.filter(m => m.cat === cat && (!q || m.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q)));
+        if (!list.length) continue;
+        html += `<div class="category-block"><h3 class="category-title">${cat}</h3><div class="items-grid">`;
+        for (const item of list) {
+          html += `
+            <div class="dish-card ${item.available ? '' : 'unavailable'}">
+              <div class="dish-name">${item.name}</div>
+              <div class="dish-meta">
+                <span class="price">${item.price} دج</span>
+                <button class="add-btn" ${item.available ? '' : 'disabled'} onclick="addToCart('${item.id}')">
+                  ${item.available ? t.add : t.unavailable}
+                </button>
+              </div>
+            </div>`;
+        }
+        html += `</div></div>`;
+      }
+      document.getElementById('menuContainer').innerHTML = html || `<p>${t.emptyCart}</p>`;
+    }
+
+    // Cart
+    function saveCart() { localStorage.setItem('deh_cart_v1', JSON.stringify(cart)); updateBadge(); }
+    function updateBadge() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCount').textContent = totalQty;
+    }
+    function addToCart(id) {
+      const item = menu.find(m => m.id === id);
+      if (!item || !item.available) return;
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1; else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      saveCart();
+      toast(I18N[lang].added);
+    }
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx < 0) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(); renderCart();
+    }
+    function openCart() { renderCart(); document.getElementById('cartBackdrop').classList.add('open'); }
+    function closeCart() { document.getElementById('cartBackdrop').classList.remove('open'); }
+
+    function renderCart() {
+      const wrap = document.getElementById('cartItems');
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted)">${I18N[lang].emptyCart}</p>`;
+      } else {
+        wrap.innerHTML = cart.map(i => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700">${i.name}</div>
+              <div style="font-size:12px;color:var(--muted)">${i.price} دج</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${i.id}', -1)">-</button>
+              <strong>${i.qty}</strong>
+              <button class="qty-btn" onclick="changeQty('${i.id}', 1)">+</button>
+            </div>
+          </div>`).join('');
+      }
+      updateCartTotals();
+    }
+
+    function updateCartTotals() {
+      const type = document.getElementById('orderType').value;
+      document.getElementById('addressField').style.display = type === 'delivery' ? 'block' : 'none';
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const del = (type === 'delivery' && sub > 0) ? 100 : 0;
+      document.getElementById('subTotal').textContent = `${sub} دج`;
+      document.getElementById('delFee').textContent = `${del} دج`;
+      document.getElementById('grandTotal').textContent = `${sub + del} دج`;
+    }
+
+    function submitWhatsAppOrder() {
+      if (!cart.length) return toast(I18N[lang].emptyCart);
+      const name = document.getElementById('custName').value.trim() || '-';
+      const phone = document.getElementById('custPhone').value.trim() || '-';
+      const addr = document.getElementById('custAddr').value.trim() || '-';
+      const notes = document.getElementById('custNotes').value.trim() || '-';
+      const type = document.getElementById('orderType').value;
+      const waTarget = document.getElementById('waTarget').value;
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const del = type === 'delivery' ? 100 : 0;
+      const total = sub + del;
+      const orderId = 'DEH-' + Math.floor(100000 + Math.random() * 900000);
+
+      const orderObj = {
+        id: orderId, date: new Date().toLocaleString(), type, name, phone, addr, total, status: 'Pending', items: [...cart]
+      };
+      orders.unshift(orderObj);
+      localStorage.setItem('deh_orders_v1', JSON.stringify(orders));
+
+      const lines = [
+        `🔥 *DAR EL HATAB – طلب جديد*`,
+        `رقم الطلب: *${orderId}*`,
+        `النوع: ${type}`,
+        `الاسم: ${name}`,
+        `الهاتف: ${phone}`,
+        type === 'delivery' ? `العنوان: ${addr}` : null,
+        `-------------------`,
+        ...cart.map(i => `• ${i.name} × ${i.qty} = ${i.price * i.qty} دج`),
+        `-------------------`,
+        `التوصيل: ${del} دج`,
+        `*المجموع الكلي: ${total} دج*`,
+        notes !== '-' ? `ملاحظات: ${notes}` : null
+      ].filter(Boolean).join('
+');
+
+      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+    }
+
+    // Admin
+    function openAdmin() { document.getElementById('adminBackdrop').classList.add('open'); renderAdmin(); }
+    function closeAdmin() { document.getElementById('adminBackdrop').classList.remove('open'); }
+    function renderAdmin() {
+      const box = document.getElementById('adminContent');
+      if (!adminAuth) {
+        box.innerHTML = `
+          <div style="max-width:340px;margin:10px auto;text-align:center">
+            <p>أدخل رمز الدخول للإدارة (الافتراضي: <code>1234</code>)</p>
+            <input type="password" id="adminPass" placeholder="1234" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px">
+            <button class="btn btn-red" style="width:100%" onclick="loginAdmin()">دخول</button>
+          </div>`;
+        return;
+      }
+      const revenue = orders.reduce((s, o) => s + (o.total || 0), 0);
+      box.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val">${orders.length}</div><div>إجمالي الطلبات</div></div>
+          <div class="stat-card"><div class="stat-val">${revenue} دج</div><div>مجموع المبيعات</div></div>
+          <div class="stat-card"><div class="stat-val">${menu.length}</div><div>عدد الأصناف</div></div>
+        </div>
+        <h3 style="color:var(--red-dark)">الطلبات المحفوظة</h3>
+        <div style="overflow-x:auto;margin-bottom:20px">
+          <table>
+            <thead><tr><th>الرمز</th><th>الزبون</th><th>النوع</th><th>المجموع</th><th>الحالة</th></tr></thead>
+            <tbody>
+              ${orders.map((o, idx) => `
+                <tr>
+                  <td>${o.id}</td>
+                  <td>${o.name} (${o.phone})</td>
+                  <td>${o.type}</td>
+                  <td>${o.total} دج</td>
+                  <td>
+                    <select onchange="updateOrderStatus(${idx}, this.value)">
+                      ${['Pending','Preparing','Ready','Delivered'].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join('')}
+                    </select>
+                  </td>
+                </tr>`).join('') || '<tr><td colspan="5">لا توجد طلبات بعد</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+        <h3 style="color:var(--red-dark)">تعديل الأسعار والتوفر</h3>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>الفئة</th><th>الصنف</th><th>السعر (دج)</th><th>متوفر</th></tr></thead>
+            <tbody>
+              ${menu.map((m, idx) => `
+                <tr>
+                  <td>${m.cat}</td>
+                  <td>${m.name}</td>
+                  <td><input type="number" value="${m.price}" style="width:90px" onchange="updatePrice(${idx}, this.value)"></td>
+                  <td><input type="checkbox" ${m.available?'checked':''} onchange="toggleAvail(${idx}, this.checked)"></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+    function loginAdmin() {
+      if (document.getElementById('adminPass').value === '1234') { adminAuth = true; renderAdmin(); }
+      else toast('رمز غير صحيح');
+    }
+    function updateOrderStatus(idx, val) { orders[idx].status = val; localStorage.setItem('deh_orders_v1', JSON.stringify(orders)); toast('تم التحديث'); }
+    function updatePrice(idx, val) { menu[idx].price = Number(val) || 0; localStorage.setItem('deh_menu_v1', JSON.stringify(menu)); renderMenu(); toast('تم تحديث السعر'); }
+    function toggleAvail(idx, val) { menu[idx].available = val; localStorage.setItem('deh_menu_v1', JSON.stringify(menu)); renderMenu(); }
+
+    // Utilities
+    function saveContact() {
+      const v = [
+        'BEGIN:VCARD', 'VERSION:3.0', 'FN:DAR EL HATAB – دار الحطب',
+        'TEL;TYPE=WORK,VOICE:0559749390', 'TEL;TYPE=WORK,VOICE:0794243656', 'TEL;TYPE=WORK,VOICE:0792630603',
+        'ADR;TYPE=WORK:;;J35P+FGV;Sidi Moussa;;;Algeria',
+        'URL:https://www.instagram.com/dar_el_hatab_/',
+        'URL:https://www.facebook.com/profile.php?id=61597833579396', 'END:VCARD'
+      ].join('
+');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+      a.download = 'dar-el-hatab.vcf'; a.click();
+    }
+    async function shareCard() {
+      if (navigator.share) { try { await navigator.share({ title: 'DAR EL HATAB – دار الحطب', url: location.href }); return; } catch(e){} }
+      try { await navigator.clipboard.writeText(location.href); } catch(e){}
+      toast(I18N[lang].copied);
+    }
+    function updateQR() {
+      const img = document.getElementById('qrImage');
+      if (location.protocol !== 'file:') {
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(location.href);
+      }
+    }
+
+    updateBadge();
+    renderTabs();
+    renderMenu();
+    updateQR();
+  </script>
+</body>
+</html>
